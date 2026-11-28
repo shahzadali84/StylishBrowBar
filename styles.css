@@ -345,14 +345,27 @@ ul { padding-left: 1.2em; }
 .social svg { width: 22px; height: 22px; }
 .footer-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid #3a3633; font-size: 0.85rem; color: #a99f94; }
 
-/* ---------- Sticky mobile book bar ---------- */
+/* ---------- Floating mobile "Book Now" button ---------- */
 .mobile-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
-  display: flex; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-  background: rgba(251, 247, 241, 0.98); border-top: 1px solid var(--line);
-  box-shadow: 0 -4px 16px rgba(45, 42, 39, 0.08);
+  display: flex; justify-content: center;
+  padding: 0 14px calc(16px + env(safe-area-inset-bottom));
+  pointer-events: none;
 }
-.mobile-bar .btn { flex: 1; min-height: 52px; }
+.mobile-book-fab {
+  pointer-events: auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  background: var(--charcoal); color: var(--white);
+  border: 1.5px solid var(--gold-light);
+  padding: 13px 24px; border-radius: 999px;
+  font-family: var(--font-body); font-weight: 700; font-size: 0.9rem;
+  letter-spacing: 0.02em; text-decoration: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  transition: background 0.2s, transform 0.2s;
+}
+.mobile-book-fab:hover, .mobile-book-fab:active { background: #000000; transform: translateY(-1px); }
+.mobile-book-fab svg { width: 18px; height: 18px; flex-shrink: 0; }
+.mobile-book-fab .arrow { font-size: 1.05em; line-height: 1; }
 @media (min-width: 880px) {
   .mobile-bar { display: none; }
   body { padding-bottom: 0; }
