@@ -23,7 +23,7 @@
   --radius: 14px;
   --shadow: 0 8px 24px rgba(45, 42, 39, 0.08);
   --max: 1100px;
-  --header-h: 68px;
+  --header-h: 88px;
 }
 
 /* ---------- Base ---------- */
@@ -89,33 +89,31 @@ ul { padding-left: 1.2em; }
 /* ---------- Header + navigation (CSS-only mobile menu) ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 100;
-  background: var(--charcoal);
-  border-bottom: 1px solid rgba(224, 199, 155, 0.25);
+  background: rgba(251, 247, 241, 0.97);
+  border-bottom: 1px solid var(--line);
 }
 .header-inner {
   display: flex; align-items: center; justify-content: space-between;
   min-height: var(--header-h);
+  padding-top: 6px; padding-bottom: 6px;
 }
 .brand {
   display: flex; flex-direction: column;
-  font-family: var(--font-head); font-size: 1.35rem; font-weight: 700;
-  color: var(--cream); text-decoration: none; line-height: 1.1;
+  font-family: var(--font-head); font-size: 1.4rem; font-weight: 700;
+  color: var(--charcoal); text-decoration: none; line-height: 1.1;
 }
 .brand span {
   font-family: var(--font-body); font-size: 0.68rem; font-weight: 600;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); margin-top: 3px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark); margin-top: 3px;
 }
-.header-right { display: flex; align-items: center; gap: 18px; }
-.header-contact { display: none; align-items: center; gap: 14px; }
-.header-contact a.header-phone {
-  color: var(--cream); text-decoration: none; font-weight: 600;
-  font-size: 0.88rem; letter-spacing: 0.02em;
+.header-right { display: none; align-items: center; gap: 20px; }
+.header-right .header-book {
+  padding: 10px 22px; border-radius: 999px; font-size: 0.92rem;
 }
-.header-contact a.header-phone:hover { color: var(--gold-light); }
-.header-contact .social { gap: 8px; }
-.header-contact .social a { width: 32px; height: 32px; border: 1px solid var(--gold-light); color: var(--gold-light); }
-.header-contact .social a:hover { background: var(--gold-light); color: var(--charcoal); }
-.header-contact .social svg { width: 16px; height: 16px; }
+.header-right .social { gap: 10px; }
+.header-right .social a { width: 34px; height: 34px; border: 1px solid var(--gold-dark); color: var(--gold-dark); }
+.header-right .social a:hover { background: var(--gold-dark); color: var(--white); }
+.header-right .social svg { width: 16px; height: 16px; }
 .nav-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .nav-toggle-label {
   display: flex; align-items: center; justify-content: center;
@@ -125,7 +123,7 @@ ul { padding-left: 1.2em; }
 .nav-toggle-label span,
 .nav-toggle-label span::before,
 .nav-toggle-label span::after {
-  display: block; width: 24px; height: 2px; background: var(--cream);
+  display: block; width: 24px; height: 2px; background: var(--charcoal);
   border-radius: 2px; content: ""; position: relative; transition: transform 0.2s, background 0.2s;
 }
 .nav-toggle-label span::before { position: absolute; top: -7px; }
@@ -157,15 +155,16 @@ ul { padding-left: 1.2em; }
 
 @media (min-width: 880px) {
   .nav-toggle-label { display: none; }
-  .header-contact { display: flex; }
-  .site-nav { display: block; position: static; background: none; border: 0; box-shadow: none; }
-  .site-nav ul { display: flex; align-items: center; gap: 4px; padding: 0; }
+  .header-right { display: flex; }
+  .header-inner {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px;
+  }
+  .brand { justify-self: start; }
+  .site-nav { display: block; position: static; background: none; border: 0; box-shadow: none; justify-self: center; }
+  .site-nav ul { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0; }
   .site-nav li { position: relative; }
   .site-nav li a { border: 0; padding: 10px 14px; font-size: 0.95rem; }
-  .site-nav > ul > li > a { color: var(--cream); }
-  .site-nav > ul > li > a:hover,
-  .site-nav > ul > li > a[aria-current="page"] { color: var(--gold-light); }
-  .site-nav .nav-cta { margin: 0 0 0 6px; padding: 10px 22px; }
+  .site-nav .nav-cta { display: none; }
   .site-nav .has-sub > a::after { content: " \25BE"; font-size: 0.75em; }
   .site-nav .sub {
     display: none; position: absolute; top: 100%; left: 0; min-width: 190px;
