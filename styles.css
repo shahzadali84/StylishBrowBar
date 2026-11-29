@@ -253,17 +253,27 @@ ul { padding-left: 1.2em; }
 .info-card h2, .info-card h3 { margin-bottom: 0.5em; }
 .info-card p:last-child { margin-bottom: 0; }
 
-/* ---------- Service menus ---------- */
+/* ---------- Service menus (collapsible) ---------- */
 .service-list { display: grid; gap: 16px; }
 .service {
   background: var(--white); border: 1px solid var(--line);
   border-left: 4px solid var(--gold); border-radius: var(--radius); padding: 22px 24px;
 }
-.service-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; }
+.service-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px;
+  cursor: pointer; list-style: none; user-select: none;
+}
+.service-head::-webkit-details-marker { display: none; }
 .service h3 { margin: 0; }
 .service-meta { margin: 0; display: flex; gap: 14px; align-items: baseline; }
 .service-meta .time { color: var(--muted); font-size: 0.92rem; }
 .service-meta .price { font-family: var(--font-head); font-size: 1.25rem; font-weight: 700; color: var(--gold-dark); }
+.service-meta::after {
+  content: ""; align-self: center; flex-shrink: 0; width: 9px; height: 9px;
+  border-right: 2px solid var(--gold-dark); border-bottom: 2px solid var(--gold-dark);
+  transform: rotate(45deg); transition: transform 0.25s;
+}
+.service[open] .service-meta::after { transform: rotate(-135deg); }
 .service p { margin: 0.6rem 0 0; color: var(--muted); }
 
 .price-list { list-style: none; margin: 0; padding: 0; }
