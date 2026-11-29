@@ -280,14 +280,26 @@ ul { padding-left: 1.2em; }
   padding: 14px 18px; border-radius: 0 10px 10px 0; color: var(--muted);
 }
 
-/* ---------- FAQ ---------- */
-.faq-list { display: grid; gap: 1.1rem; max-width: 760px; }
+/* ---------- FAQ (collapsible) ---------- */
+.faq-list { display: grid; gap: 0.9rem; max-width: 760px; }
 .faq-item {
   background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 18px 22px;
+  padding: 0; overflow: hidden;
 }
-.faq-item h3 { font-size: 1.02rem; margin: 0 0 0.4em; }
-.faq-item p { margin: 0; color: var(--muted); }
+.faq-item summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 22px; font-weight: 700; font-size: 1.02rem; color: var(--charcoal);
+  cursor: pointer; list-style: none; user-select: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+"; flex-shrink: 0; font-size: 1.4rem; line-height: 1; font-weight: 400;
+  color: var(--gold-dark); transition: transform 0.2s;
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item summary:hover { background: var(--beige); }
+.faq-item summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.faq-answer { padding: 0 22px 18px; margin: 0; color: var(--muted); }
 
 /* ---------- Steps / booking ---------- */
 .steps { counter-reset: step; list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: 14px; }
