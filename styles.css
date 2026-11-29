@@ -308,7 +308,6 @@ ul { padding-left: 1.2em; }
   transform: rotate(45deg); transition: transform 0.25s;
 }
 .faq-item[open] summary::after { transform: rotate(-135deg); }
-.faq-item summary:hover { background: var(--beige); }
 .faq-item summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 .faq-answer { padding: 0 22px 18px; margin: 0; color: var(--muted); }
 
