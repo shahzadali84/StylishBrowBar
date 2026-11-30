@@ -60,6 +60,18 @@
 </script>
 </head>
 <body>
+<div id="site-banner" class="site-banner" hidden></div>
+<script src="banner-config.js"></script>
+<script>
+(function () {
+  var cfg = window.SITE_BANNER;
+  if (cfg && cfg.enabled && cfg.message) {
+    var el = document.getElementById('site-banner');
+    el.textContent = cfg.message;
+    el.hidden = false;
+  }
+})();
+</script>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container header-inner">
