@@ -6,6 +6,6 @@
 //
 // This is the ONLY file you need to edit to turn the banner on or off everywhere.
 window.SITE_BANNER = {
-  enabled: false,
-  message: "We're closed Dec 24 – Jan 2 for the holidays. We'll reopen Jan 3!"
+  enabled: true,
+  message: "We're closed Dec 25th – Dec 29th for the holidays. We'll reopen Dec 30th!"
 };
