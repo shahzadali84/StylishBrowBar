@@ -174,8 +174,6 @@ ul { padding-left: 1.2em; }
   .brand { font-size: 1.02rem; margin-right: auto; }
   .brand span { font-size: 0.54rem; }
   .header-book-mobile { display: inline-flex; align-items: center; }
-  .service-head { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .service-meta { gap: 10px; }
 }
 
 @media (min-width: 880px) {
@@ -259,7 +257,7 @@ ul { padding-left: 1.2em; }
 .info-card p:last-child { margin-bottom: 0; }
 
 /* ---------- Service menus (collapsible) ---------- */
-.service-list { display: grid; gap: 16px; }
+.service-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .service {
   background: var(--white); border: 1px solid var(--line);
   border-left: 4px solid var(--gold); border-radius: var(--radius); padding: 22px 24px;
@@ -280,6 +278,14 @@ ul { padding-left: 1.2em; }
 }
 .service[open] .service-meta::after { transform: rotate(-135deg); }
 .service p { margin: 0.6rem 0 0; color: var(--muted); }
+@media (max-width: 879px) {
+  .service-head { flex-wrap: nowrap; gap: 8px; }
+  .service h3 { font-size: 0.9rem; }
+  .service-meta { gap: 8px; flex-shrink: 0; }
+  .service-meta .time { font-size: 0.82rem; white-space: nowrap; }
+  .service-meta .price { font-size: 1.05rem; }
+  .service { padding: 18px 16px; }
+}
 
 .price-list { list-style: none; margin: 0; padding: 0; }
 .price-list li {
