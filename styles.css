@@ -69,6 +69,7 @@ ul { padding-left: 1.2em; }
 /* ---------- Site-wide announcement banner ---------- */
 /* Toggled on/off from banner-config.js; see that file to edit the message. */
 .site-banner {
+  position: sticky; top: 0; z-index: 101;
   background: var(--alert); color: var(--white);
   text-align: center; font-weight: 600; font-size: 0.92rem;
   line-height: 1.4; padding: 10px 20px;
@@ -98,7 +99,7 @@ ul { padding-left: 1.2em; }
 
 /* ---------- Header + navigation (CSS-only mobile menu) ---------- */
 .site-header {
-  position: sticky; top: 0; z-index: 100;
+  position: sticky; top: var(--banner-h, 0px); z-index: 100;
   background: rgba(251, 247, 241, 0.97);
   border-bottom: 1px solid var(--line);
 }

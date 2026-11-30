@@ -44,10 +44,15 @@
 <script>
 (function () {
   var cfg = window.SITE_BANNER;
+  var el = document.getElementById('site-banner');
   if (cfg && cfg.enabled && cfg.message) {
-    var el = document.getElementById('site-banner');
     el.textContent = cfg.message;
     el.hidden = false;
+    var setH = function () {
+      document.documentElement.style.setProperty('--banner-h', el.offsetHeight + 'px');
+    };
+    setH();
+    window.addEventListener('resize', setH);
   }
 })();
 </script>
