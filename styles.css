@@ -425,6 +425,20 @@ ul { padding-left: 1.2em; }
 .mobile-book-fab:hover, .mobile-book-fab:active { background: #000000; transform: translateY(-1px); }
 .mobile-book-fab svg { width: 18px; height: 18px; flex-shrink: 0; }
 .mobile-book-fab .arrow { font-size: 1.05em; line-height: 1; }
+.mobile-book-fab { animation: book-fab-attention 5s ease-in-out infinite; }
+.mobile-book-fab:hover, .mobile-book-fab:active { animation-play-state: paused; }
+@keyframes book-fab-attention {
+  0%, 82%, 100% { transform: translateX(0) rotate(0deg); }
+  84% { transform: translateX(-4px) rotate(-4deg); }
+  86% { transform: translateX(4px) rotate(4deg); }
+  88% { transform: translateX(-3px) rotate(-3deg); }
+  90% { transform: translateX(3px) rotate(3deg); }
+  92% { transform: translateX(-1px) rotate(-1deg); }
+  94%, 100% { transform: translateX(0) rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-book-fab { animation: none; }
+}
 @media (min-width: 880px) {
   .mobile-bar { display: none; }
   body { padding-bottom: 0; }
