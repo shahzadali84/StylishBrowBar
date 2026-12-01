@@ -6,8 +6,9 @@ name: Update popular treatments
 
 on:
   schedule:
-    # Mondays at 13:00 UTC (roughly 8am US Eastern; cron is always UTC).
-    - cron: "0 13 * * 1"
+    # Every day at 05:00 UTC (midnight US Eastern during EST; cron is always
+    # UTC, so this drifts to ~1am Eastern during EDT in the summer months).
+    - cron: "0 5 * * *"
   workflow_dispatch: {}   # adds a manual "Run workflow" button in the Actions tab
 
 permissions:
