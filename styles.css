@@ -220,8 +220,34 @@ ul { padding-left: 1.2em; }
     radial-gradient(circle at 10% 90%, rgba(184, 147, 90, 0.18), transparent 45%),
     linear-gradient(160deg, var(--beige), var(--cream));
   text-align: center;
+  position: relative;
+  overflow: hidden;
 }
 .hero .container { max-width: 820px; }
+
+/* ---------- Seasonal: gentle falling snow on the homepage hero ----------
+   To remove after the holidays: delete the .snowflake spans from the hero
+   section in index.html, and delete this block (down to the closing
+   comment) from styles.css. Nothing else depends on it. */
+.snowflake {
+  position: absolute;
+  top: -10%;
+  color: rgba(184, 147, 90, 0.55);
+  font-size: 16px;
+  user-select: none;
+  pointer-events: none;
+  animation: snow-fall linear infinite;
+}
+@keyframes snow-fall {
+  0%   { transform: translateY(-10%) translateX(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(420px) translateX(20px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowflake { display: none; }
+}
+/* ---------- End seasonal snow ---------- */
 .eyebrow {
   display: inline-block; margin-bottom: 1rem;
   font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em;
