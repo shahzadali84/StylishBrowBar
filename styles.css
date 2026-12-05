@@ -232,17 +232,20 @@ ul { padding-left: 1.2em; }
 .snowflake {
   position: absolute;
   top: -10%;
-  color: rgba(184, 147, 90, 0.55);
-  font-size: 16px;
   user-select: none;
   pointer-events: none;
   animation: snow-fall linear infinite;
 }
+.snowflake.c-white { color: #fff; text-shadow: 0 0 3px rgba(0, 0, 0, 0.18); }
+.snowflake.c-blue  { color: #4FA3D1; text-shadow: 0 0 4px rgba(79, 163, 209, 0.5); }
+.snowflake.c-red   { color: #B23A33; text-shadow: 0 0 3px rgba(178, 58, 51, 0.35); }
+.snowflake.c-green { color: #2F6B4F; text-shadow: 0 0 3px rgba(47, 107, 79, 0.35); }
+.snowflake.c-gold  { color: #B8934A; text-shadow: 0 0 3px rgba(184, 147, 74, 0.35); }
 @keyframes snow-fall {
-  0%   { transform: translateY(-10%) translateX(0); opacity: 0; }
-  10%  { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { transform: translateY(420px) translateX(20px); opacity: 0; }
+  0%   { transform: translateY(-10%) translateX(0) rotate(0deg); opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { transform: translateY(420px) translateX(28px) rotate(25deg); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .snowflake { display: none; }
