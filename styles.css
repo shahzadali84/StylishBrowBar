@@ -225,32 +225,6 @@ ul { padding-left: 1.2em; }
 }
 .hero .container { max-width: 820px; }
 
-/* ---------- Seasonal: gentle falling snow on the homepage hero ----------
-   To remove after the holidays: delete the .snowflake spans from the hero
-   section in index.html, and delete this block (down to the closing
-   comment) from styles.css. Nothing else depends on it. */
-.snowflake {
-  position: absolute;
-  top: -10%;
-  user-select: none;
-  pointer-events: none;
-  animation: snow-fall linear infinite;
-}
-.snowflake.c-white { color: #fff; text-shadow: 0 0 3px rgba(0, 0, 0, 0.18); }
-.snowflake.c-blue  { color: #4FA3D1; text-shadow: 0 0 4px rgba(79, 163, 209, 0.5); }
-.snowflake.c-red   { color: #B23A33; text-shadow: 0 0 3px rgba(178, 58, 51, 0.35); }
-.snowflake.c-green { color: #2F6B4F; text-shadow: 0 0 3px rgba(47, 107, 79, 0.35); }
-.snowflake.c-gold  { color: #B8934A; text-shadow: 0 0 3px rgba(184, 147, 74, 0.35); }
-@keyframes snow-fall {
-  0%   { transform: translateY(-10%) translateX(0) rotate(0deg); opacity: 0; }
-  8%   { opacity: 1; }
-  92%  { opacity: 1; }
-  100% { transform: translateY(420px) translateX(28px) rotate(25deg); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .snowflake { display: none; }
-}
-/* ---------- End seasonal snow ---------- */
 .eyebrow {
   display: inline-block; margin-bottom: 1rem;
   font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em;
