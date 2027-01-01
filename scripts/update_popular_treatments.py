@@ -169,6 +169,24 @@ def collect_window(user_id, api_key, window_days):
     return counts
 
 
+def apply_current_prices(user_id, api_key, counts):
+    """Replace booking-time price/duration with the current Acuity service
+    settings, so old bookings don't keep old prices on the home page."""
+    token = base64.b64encode(f"{user_id}:{api_key}".encode("utf-8")).decode("ascii")
+    req = urllib.request.Request(
+        "https://acuityscheduling.com/api/v1/appointment-types",
+        headers={"Authorization": f"Basic {token}", "Accept": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        types = json.loads(resp.read().decode("utf-8"))
+    for service in types:
+        entry = counts.get(service.get("id"))
+        if entry:
+            for field in ("price", "duration"):
+                if service.get(field):
+                    entry[field] = service[field]
+
+
 def format_price(raw_price):
     try:
         value = float(raw_price)
@@ -250,6 +268,7 @@ def main():
         print("No non-canceled appointments found in the window; leaving index.html unchanged.")
         sys.exit(0)
 
+    apply_current_prices(user_id, api_key, counts)
     list_items = build_list_items(counts, TOP_N)
     changed = update_index_html(list_items)
     # Exit code 0 either way; the workflow checks `git status` to decide
